@@ -1,0 +1,39 @@
+﻿@model TransportRegistrator.Models.Transport
+@{
+    ViewData["Title"] = "Добавить транспорт";
+}
+
+<h2>Добавить транспорт</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>Марка:</label>
+        <input asp-for="Brand" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Объем топливного бака:</label>
+        <input asp-for="FuelTankCapacity" type="number" step="0.1" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Расход топлива (на 100 км):</label>
+        <input asp-for="FuelConsumption" type="number" step="0.1" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Скорость (км/ч):</label>
+        <input asp-for="Speed" type="number" step="0.1" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Вид топлива:</label>
+        <select asp-for="FuelType" class="form-control" required>
+            <option value="Бензин">Бензин</option>
+            <option value="Дизель">Дизель</option>
+            <option value="Электричество">Электричество</option>
+            <option value="Газ">Газ</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Вес (кг):</label>
+        <input asp-for="Weight" type="number" step="0.1" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Добавить</button>
+</form>

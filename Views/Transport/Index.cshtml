@@ -1,0 +1,85 @@
+﻿@model List<TransportRegistrator.Models.Transport>
+@{
+    ViewData["Title"] = "Транспорт";
+    var isAdmin = ViewBag.IsAdmin as bool? ?? false;
+    var currentUserId = ViewBag.CurrentUserId as int?;
+}
+
+<h2>Список транспорта</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (isAdmin)
+{
+    <div class="alert alert-info">
+        <strong>Режим администратора:</strong> Вы видите весь транспорт всех пользователей
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            @if (isAdmin)
+            {
+                <th>Владелец</th>
+            }
+            <th>Марка</th>
+            <th>Объем бака</th>
+            <th>Расход топлива</th>
+            <th>Скорость</th>
+            <th>Вид топлива</th>
+            <th>Вес</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var transport in Model)
+        {
+            <tr>
+                @if (isAdmin)
+                {
+                    <td>
+                        @if (transport.User != null)
+                        {
+                            @transport.User.Username
+                        }
+                        else
+                        {
+                            <span class="text-muted">Неизвестно</span>
+                        }
+                    </td>
+                }
+                <td>@transport.Brand</td>
+                <td>@transport.FuelTankCapacity</td>
+                <td>@transport.FuelConsumption</td>
+                <td>@transport.Speed</td>
+                <td>@transport.FuelType</td>
+                <td>@transport.Weight</td>
+                <td>
+                    @{
+                        bool canDelete = isAdmin || transport.UserId == currentUserId;
+                    }
+                    @if (canDelete)
+                    {
+                        <form asp-action="Delete" asp-controller="Transport" method="post" onsubmit="return confirm('Вы уверены, что хотите удалить этот транспорт?');">
+                            <input type="hidden" name="id" value="@transport.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Нельзя удалить</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!isAdmin || (isAdmin && currentUserId != null))
+{
+    <a href="@Url.Action("Create", "Transport")" class="btn btn-success">Добавить транспорт</a>
+}

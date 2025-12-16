@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Система регистрации транспорта</h1>
+
+    @if (Context.Session.GetString("Username") != null)
+    {
+        <div class="alert alert-success">
+            Добро пожаловать, @Context.Session.GetString("Username")!
+            @if (Context.Session.GetString("IsAdmin") == "True")
+            {
+                <span>(Администратор)</span>
+            }
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Управление транспортом</h5>
+                        <a href="@Url.Action("Index", "Transport")" class="btn btn-primary">Просмотр транспорта</a>
+                        <a href="@Url.Action("Create", "Transport")" class="btn btn-success">Добавить транспорт</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Управление полосами</h5>
+                        <a href="@Url.Action("Index", "Lane")" class="btn btn-primary">Просмотр полос</a>
+                        @if (Context.Session.GetString("IsAdmin") == "True")
+                        {
+                            <a href="@Url.Action("Create", "Lane")" class="btn btn-success">Добавить полосу</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="@Url.Action("Logout", "Home")" class="btn btn-warning mt-3">Выйти</a>
+    }
+    else
+    {
+        <p>Пожалуйста, войдите в систему для доступа к функциям.</p>
+        <a href="@Url.Action("Login", "Home")" class="btn btn-primary">Войти</a>
+        <a href="@Url.Action("Register", "Home")" class="btn btn-secondary">Зарегистрироваться</a>
+    }
+</div>
